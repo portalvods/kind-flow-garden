@@ -179,6 +179,11 @@ function AuthedLayout() {
               <NavLink to="/perfil" active={pathname.startsWith("/perfil")} icon={<UserIcon className="h-4 w-4" />}>
                 Meu perfil
               </NavLink>
+              {isAdmin && (
+                <NavLink to="/admin" active={pathname === "/admin"} icon={<LayoutDashboard className="h-4 w-4" />}>
+                  Dashboard
+                </NavLink>
+              )}
             </div>
 
             <NotificationBell userId={user.id} />
