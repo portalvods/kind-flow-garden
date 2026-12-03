@@ -1,5 +1,6 @@
 - [x] Corrigir sincronização manual e automática, preservando o catálogo em falhas.
 - [x] Melhorar identificação dos títulos e verificar com listas reais e testes.
+- [ ] Restaurar a câmera de cinema como ícone da aba e dos apps.
 - [ ] Adicionar instalação no celular com manifesto e ícones, sem modo offline.
 - [ ] Mostrar acessos diários e páginas mais acessadas dos clientes no monitoramento administrativo.
 - [ ] Verificar instalação e monitoramento.

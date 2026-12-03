@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Activity, ShieldCheck, Globe, Users, Clock, History } from "lucide-react";
+import { Activity, ShieldCheck, Globe, Users, Clock, History, TrendingUp } from "lucide-react";
 import { getSystemStatus } from "@/lib/monitoring.functions";
+import { getAccessSummary } from "@/lib/access-monitoring.functions";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -15,6 +18,14 @@ export const Route = createFileRoute("/_authenticated/admin/monitoramento")({
 
 function MonitoringPage() {
   const systemStatusFn = useServerFn(getSystemStatus);
+  const accessSummaryFn = useServerFn(getAccessSummary);
+  const [days, setDays] = useState<1 | 7 | 30>(7);
+
+  const { data: access, isLoading: accessLoading } = useQuery({
+    queryKey: ["access-summary", days],
+    queryFn: () => accessSummaryFn({ data: { days } }),
+    refetchInterval: 60000,
+  });
 
   const { data: status, isLoading: statusLoading } = useQuery({
     queryKey: ["system-status"],
@@ -102,6 +113,86 @@ function MonitoringPage() {
           </CardContent>
         </Card>
       </div>
+
+      <Card className="glass-card">
+        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
+          <div className="space-y-1.5">
+            <CardTitle className="flex items-center gap-2">
+              <TrendingUp className="h-5 w-5 text-primary" />
+              Acessos dos clientes
+            </CardTitle>
+            <CardDescription>Quantas pessoas entraram e quais páginas mais viram.</CardDescription>
+          </div>
+          <div className="flex gap-1">
+            {([1, 7, 30] as const).map((d) => (
+              <Button key={d} size="sm" variant={days === d ? "default" : "outline"} onClick={() => setDays(d)}>
+                {d === 1 ? "Hoje" : `${d} dias`}
+              </Button>
+            ))}
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {accessLoading ? (
+            <p className="py-6 text-center text-sm text-muted-foreground">Carregando acessos...</p>
+          ) : access ? (
+            <>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="rounded-lg border border-border/40 bg-accent/5 p-3">
+                  <p className="text-xs text-muted-foreground">Clientes que entraram hoje</p>
+                  <p className="text-2xl font-bold">{access.today_clients}</p>
+                </div>
+                <div className="rounded-lg border border-border/40 bg-accent/5 p-3">
+                  <p className="text-xs text-muted-foreground">Acessos hoje</p>
+                  <p className="text-2xl font-bold">{access.today_views}</p>
+                </div>
+                <div className="rounded-lg border border-border/40 bg-accent/5 p-3">
+                  <p className="text-xs text-muted-foreground">Clientes no período</p>
+                  <p className="text-2xl font-bold">{access.period_clients}</p>
+                </div>
+              </div>
+
+              <div className="relative overflow-x-auto">
+                <table className="w-full text-sm text-left">
+                  <thead className="text-xs text-muted-foreground uppercase border-b border-border/40">
+                    <tr>
+                      <th className="px-4 py-2">Página</th>
+                      <th className="px-4 py-2">Acessos</th>
+                      <th className="px-4 py-2">Clientes</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border/40">
+                    {access.pages.length === 0 ? (
+                      <tr>
+                        <td colSpan={3} className="px-4 py-6 text-center text-muted-foreground">
+                          Nenhum acesso registrado ainda.
+                        </td>
+                      </tr>
+                    ) : (
+                      access.pages.map((p) => (
+                        <tr key={p.page} className="hover:bg-accent/5">
+                          <td className="px-4 py-2 font-medium">{p.page}</td>
+                          <td className="px-4 py-2">{p.views}</td>
+                          <td className="px-4 py-2 text-muted-foreground">{p.clients}</td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+
+              {access.daily.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {access.daily.slice(-7).map((d) => (
+                    <Badge key={d.date} variant="outline" className="font-normal">
+                      {new Date(d.date).toLocaleDateString("pt-BR")} · {d.clients} clientes · {d.views} acessos
+                    </Badge>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : null}
+        </CardContent>
+      </Card>
 
       <Card className="glass-card">
         <CardHeader>
