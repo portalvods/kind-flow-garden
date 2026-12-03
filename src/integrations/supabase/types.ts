@@ -26,6 +26,7 @@ export type Database = {
           notified_count: number
           template_excerpt: string
         }
+        ComputedFields: never
         Insert: {
           admin_user_id?: string | null
           applied_count?: number
@@ -59,6 +60,7 @@ export type Database = {
           tmdb_id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           available: boolean
           id?: string
@@ -91,6 +93,7 @@ export type Database = {
           tmdb_id: number | null
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -131,21 +134,22 @@ export type Database = {
         Row: {
           batch: number
           created_at: string
-          items: Json
+          items: NonNullable<Json>
           run_id: string
           source_id: string
         }
+        ComputedFields: never
         Insert: {
           batch: number
           created_at?: string
-          items: Json
+          items: NonNullable<Json>
           run_id: string
           source_id: string
         }
         Update: {
           batch?: number
           created_at?: string
-          items?: Json
+          items?: NonNullable<Json>
           run_id?: string
           source_id?: string
         }
@@ -167,6 +171,7 @@ export type Database = {
           user_id: string
           views: number
         }
+        ComputedFields: never
         Insert: {
           access_date?: string
           last_active_at?: string
@@ -198,6 +203,7 @@ export type Database = {
           user_id: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           content_key: string
@@ -245,6 +251,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -288,6 +295,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           content: string
           id?: string
@@ -316,6 +324,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -348,6 +357,7 @@ export type Database = {
           purpose: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           code_hash: string
@@ -384,6 +394,7 @@ export type Database = {
           user_id: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           code_hash: string
@@ -418,6 +429,7 @@ export type Database = {
           tutorial_completed: boolean | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accent_color?: string | null
           avatar_url?: string | null
@@ -459,6 +471,7 @@ export type Database = {
           updated_at: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           blocked?: boolean
           created_at?: string
@@ -492,6 +505,7 @@ export type Database = {
           id: number
           key: string
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           created_at?: string
@@ -514,6 +528,7 @@ export type Database = {
           request_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -548,6 +563,7 @@ export type Database = {
           request_id: string
           to_status: Database["public"]["Enums"]["request_status"]
         }
+        ComputedFields: never
         Insert: {
           changed_by?: string | null
           created_at?: string
@@ -583,6 +599,7 @@ export type Database = {
           request_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -628,6 +645,7 @@ export type Database = {
           user_id: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           content_type: Database["public"]["Enums"]["content_type"]
           created_at?: string
@@ -680,6 +698,7 @@ export type Database = {
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -701,6 +720,7 @@ export type Database = {
           ticket_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -737,6 +757,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -765,6 +786,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -790,6 +812,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -817,6 +840,7 @@ export type Database = {
           id: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           contact_name?: string | null
@@ -846,7 +870,7 @@ export type Database = {
       }
       admin_access_summary: { Args: { _days?: number }; Returns: Json }
       admin_active_whatsapps: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           full_name: string
           user_id: string
@@ -854,7 +878,7 @@ export type Database = {
         }[]
       }
       admin_duplicate_requests: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           content_type: string
           count: number
@@ -867,7 +891,7 @@ export type Database = {
         }[]
       }
       admin_list_resellers: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           clients: number
           full_name: string
@@ -876,7 +900,7 @@ export type Database = {
         }[]
       }
       admin_list_users: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           blocked: boolean
           created_at: string
@@ -1150,10 +1174,13 @@ export type Database = {
           title: string
         }[]
       }
-      reseller_ensure_referral_code: { Args: never; Returns: string }
+      reseller_ensure_referral_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       reseller_link_client: { Args: { _whatsapp: string }; Returns: Json }
       reseller_list_clients: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           completed: number
           created_at: string
@@ -1182,7 +1209,7 @@ export type Database = {
           year: number
         }[]
       }
-      track_session: { Args: never; Returns: undefined }
+      track_session: { Args: Record<PropertyKey, never>; Returns: undefined }
       upsert_content_review: {
         Args: {
           _body: string
