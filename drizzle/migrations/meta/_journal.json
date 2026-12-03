@@ -64,6 +64,20 @@
       "when": 1795063685117,
       "tag": "0008_catalog_commit_timeout",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796333829282,
+      "tag": "0009_restrict_availability_overrides",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796333846373,
+      "tag": "0010_admin_read_availability_overrides",
+      "breakpoints": true
     }
   ]
 }

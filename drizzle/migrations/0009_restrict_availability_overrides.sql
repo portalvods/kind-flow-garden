@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Todos autenticados podem ver ajustes" ON public.availability_overrides;

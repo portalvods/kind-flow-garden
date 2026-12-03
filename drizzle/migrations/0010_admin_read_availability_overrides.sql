@@ -1,0 +1,1 @@
+CREATE POLICY "Admins podem ver ajustes" ON public.availability_overrides FOR SELECT TO authenticated USING (public.has_role(auth.uid(),'admin'));
